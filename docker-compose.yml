@@ -1,0 +1,25 @@
+services:
+  ocr:
+    build: .
+    ports:
+      - "8888:8000"
+    environment:
+      JOBS_DIR: /data/jobs
+      MAX_FILES: "10"
+      MAX_BATCH_BYTES: "104857600"
+      OCR_LANGUAGES: "ru"
+      OCR_CPU_THREADS: "5"
+      MARKER_CACHE_DIR: /models/marker
+      HF_HOME: /models/hf
+      TRANSFORMERS_CACHE: /models/hf/transformers
+      HUGGINGFACE_HUB_CACHE: /models/hf/hub
+      TORCH_HOME: /models/torch
+      XDG_CACHE_HOME: /models/xdg
+    cpus: "5.0"
+    volumes:
+      - model_cache:/models
+      - jobs_data:/data
+
+volumes:
+  model_cache:
+  jobs_data:

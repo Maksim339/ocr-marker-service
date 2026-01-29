@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.pdf
+.pytest_cache
+.venv
+.git
+.gitignore
+.DS_Store
